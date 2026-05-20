@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>clothes and shoes</title>
+  <meta name="description" content="Catálogo de ropa y zapatillas. Agrega productos, precios y WhatsApp para vender." />
+  <style>
+    :root{
+      --bg:#0b0f17;
+      --card:#121a2a;
+      --text:#e9eefc;
+      --muted:#aab4d6;
+      --accent:#29d3ff;
+      --accent2:#7c5cff;
+      --border:rgba(255,255,255,.10);
+      --shadow: 0 18px 40px rgba(0,0,0,.35);
+      --radius:18px;
+      --good:#2ee59d;
+      --warn:#ffd166;
+    }
+    *{box-sizing:border-box}
+
+    body{
+      margin: 0;
+      padding: 0;
+      font-family: 'Arial', sans-serif;
+/* Configuración de la imagen de fondo (reemplaza el nombre del archivo si aplica) */
+      background-color: #ffffff;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+background-image: url('img.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: #fff;
+    }
+    header{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter: blur(10px);
+      background: rgba(22, 23, 11, 0.65);
+      border-bottom: 1px solid var(--border);
+    }
+    .wrap{max-width:1100px; margin:0 auto; padding:18px 16px;}
+    .nav{display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;}
+    .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--text)}
+    .logo{
+      width:44px; height:44px; border-radius:16px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 10px 25px rgba(41,211,255,.18);
+      display:grid; place-items:center;
+      font-weight:900;
+    }
+    .brand b{letter-spacing:.2px}
+    nav a{margin-left:14px; color:var(--muted); text-decoration:none; font-weight:700; font-size:14px}
+    nav a:hover{color:var(--text)}
+
+    .hero{padding:42px 0 18px;}
+    .grid-hero{display:grid; grid-template-columns: .8fr 1.2fr; gap:18px; align-items:start;}
+    @media (max-width: 900px){.grid-hero{grid-template-columns:1fr}}
+
+    h1{margin:0; font-size:44px; line-height:1.05;}
+    @media (max-width:600px){h1{font-size:34px}}
+    .lead{margin:12px 0 18px; color:var(--muted); line-height:1.7; font-weight:650;}
+
+    .pill-row{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;}
+    .pill{
+      padding:10px 12px;
+      border-radius: 999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      font-weight:900;
+      font-size:13px;
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:16px;
+    }
+
+    .searchbar{display:flex; gap:10px; flex-wrap:wrap;}
+    .searchbar input{
+      flex: 1 1 240px;
+      padding:12px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background: rgba(50, 67, 145, 0.829);
+      color:var(--text);
+      outline:none;
+      font-weight:700;
+    }
+    .btn{
+      border:1px solid var(--border);
+      background: rgba(76, 19, 21, 0.767);
+      color:var(--text);
+      padding:12px 14px;
+      border-radius:14px;
+      font-weight:900;
+      text-decoration:none;
+      cursor:pointer;
+      display:inline-flex; align-items:center; gap:10px;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      user-select:none;
+      white-space:nowrap;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.18)}
+    .btn.primary{
+      border-color: transparent;
+      background: linear-gradient(135deg, rgba(41,211,255,.95), rgba(124,92,255,.95));
+    }
+
+    /* Header layout (corrige estilos faltantes) */
+
+    /* Contenedor opcional para alinearlos uno al lado del otro */
+    .contenedor-filtros {
+      display: flex;
+      gap: 12px;
+      background-color: transparent;
+      padding: 10px;
+    }
+
+    /* Estilo para los botones desplegables */
+    .filtro-desplegable {
+      background-color: rgba(240, 240, 240, 0.9);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: bold;
+      font-family: 'Arial', sans-serif;
+      border: none;
+      border-radius: 20px;
+      padding: 10px 20px;
+      padding-right: 35px;
+      cursor: pointer;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+      background-repeat: no-repeat;
+      background-position: right 15px center;
+      background-size: 12px;
+    }
+
+    .filtro-desplegable option {
+      background-color: #13151a;
+      color: #ffffff;
+      font-weight: normal;
+    }
+
+    .navbar{display:block}
+    .navbar-inner{max-width:1100px; margin:0 auto; padding:18px 16px; display:flex; align-items:center; justify-content:space-between; gap:14px;}
+    .nav-right{display:flex; align-items:center; gap:14px;}
+    .login-block{cursor:pointer; display:flex; flex-direction:column; line-height:1.05; font-weight:900;}
+    .login-block .text-top{font-size:12px; color:var(--muted)}
+    .login-block .text-bottom{font-size:14px; color:var(--text)}
+    .divider{width:1px; height:34px; background:var(--border);}
+    .cart-container{cursor:pointer; display:flex; align-items:center; gap:10px; position:relative;}
+    .cart-icon{font-size:22px; color:var(--text)}
+    .cart-badge{position:absolute; top:-8px; right:-10px; min-width:20px; height:20px; border-radius:999px; background: linear-gradient(135deg, rgba(41,211,255,.95), rgba(124,92,255,.95)); display:flex; align-items:center; justify-content:center; font-weight:1000; font-size:12px; border:1px solid rgba(255,255,255,.25);}
+
+
+    section{padding:18px 0;}
+    .section-title{display:flex; align-items:flex-end; justify-content:space-between; gap:14px; margin-bottom:12px; flex-wrap:wrap;}
+    .section-title h2{margin:0; font-size:22px;}
+    .section-title span{color:var(--muted); font-weight:800; font-size:14px;}
+
+    .filters{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;}
+    select{
+      padding:12px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background: lch(100% 0.01 296.81 / 0.886);
+      color:var(--text);
+      outline:none;
+      font-weight:800;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    @media (max-width: 950px){.grid{grid-template-columns:1fr 1fr}}
+    @media (max-width: 580px){.grid{grid-template-columns:1fr}}
+
+    .product{
+      padding:14px;
+      border-radius: var(--radius);
+      border:1px solid var(--border);
+      background: rgba(0,0,0,.18);
+      min-height: 220px;
+      display:flex; flex-direction:column; gap:10px;
+    }
+    .thumb{
+      height:110px;
+      border-radius: 14px;
+      border:1px solid var(--border);
+      background:
+        radial-gradient(280px 120px at 30% 20%, rgba(41,211,255,.35), transparent 60%),
+        radial-gradient(240px 120px at 90% 10%, rgba(124,92,255,.35), transparent 55%),
+        rgba(255,255,255,.03);
+      position:relative;
+      overflow:hidden;
+    }
+    .thumb .tag{
+      position:absolute; top:10px; left:10px;
+      padding:8px 10px;
+      border-radius: 999px;
+      border:1px solid var(--border);
+      background: rgba(0,0,0,.35);
+      font-weight:1000;
+      font-size:12px;
+    }
+    .product h3{margin:0; font-size:16px;}
+    .price{font-weight:1000; font-size:18px; color:var(--accent)}
+    .meta{color:var(--muted); font-weight:800; font-size:13px; line-height:1.5;}
+    .row-actions{display:flex; gap:10px; margin-top:auto; flex-wrap:wrap;}
+
+    footer{padding:26px 0 40px; color:var(--muted); text-align:center; font-weight:800;}
+
+    .toast{
+      position:fixed; left:50%; bottom:18px; transform:translateX(-50%);
+      background: rgba(0,0,0,.65);
+      border:1px solid var(--border);
+      color:var(--text);
+      padding:12px 14px;
+      border-radius: 14px;
+      display:none;
+      box-shadow: var(--shadow);
+      z-index:50;
+      max-width:92vw;
+      font-weight:950;
+      text-align:center;
+    }
+  </style>
+</head>
+<body>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+<header class="navbar">
+  <div class="navbar-inner">
+    <div class="logo-tienda">
+      Ropas y Zapatillas <span class="nombre-marca">Nayely</span>
+    </div>
+
+  <div class="nav-right">
+      <div id="loginBlock" class="login-block" role="button" tabindex="0" aria-label="Inicia sesión">
+        <span class="text-top">Hola,</span>
+        <span class="text-bottom">Inicia sesión</span>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="cart-container" aria-label="Carrito">
+        <i class="fa-solid fa-cart-shopping cart-icon"></i>
+        <span class="cart-badge">0</span>
+      </div>
+    </div>
+
+  </div>
+</header>
+
+<main id="inicio" class="hero">
+
+
+
+  <div class="wrap">
+    <div class="grid-hero">
+      <div>
+        <h1>CLOUTHES AND SHOES</h1>
+        <p class="lead">Compra tus prendas y zapatillas favoritas. Filtra por categoría y envía tu pedido por WhatsApp.</p>
+        <div class="pill-row">
+          <div class="pill">🚚 Delivery (opcional)</div>
+          <div class="pill">📦 Stock limitado</div>
+          <div class="pill">💳 Pagos fáciles</div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:16px;">
+        <div class="section-title" style="margin-bottom:10px">
+          <h2 style="font-size:20px">Buscar</h2>
+          <span>Nombre o tipo</span>
+        </div>
+        <div class="searchbar">
+          <input id="q" type="text" placeholder="Ej: zapatillas, polo, jeans..." />
+          <button class="btn primary" id="btnBuscar" type="button">🔎 Buscar</button>
+        </div>
+        <div style="height:12px"></div>
+        <div class="contenedor-filtros">
+          <select class="filtro-desplegable" id="cat">
+            <option value="">Todas</option>
+            <option value="Zapatillas">Zapatillas</option>
+            <option value="Ropa">Ropa</option>
+            <option value="Accesorios">Accesorios</option>
+          </select>
+          <select class="filtro-desplegable" id="ord">
+            <option value="relevancia">Orden: relevancia</option>
+            <option value="precio_asc">Precio: menor</option>
+            <option value="precio_desc">Precio: mayor</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section id="catalogo">
+  <div class="wrap">
+    <div class="section-title">
+      <h2>Catálogo</h2>
+      <span id="count">0 productos</span>
+    </div>
+
+    <div id="grid" class="grid"></div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap">
+    <div class="section-title">
+      <h2>Contacto y pedidos</h2>
+      <span>WhatsApp directo</span>
+    </div>
+
+    <div class="card" style="display:grid; grid-template-columns: 1fr 1fr; gap:14px;">
+      <div>
+        <div class="pill" style="display:inline-block">📍 Ubicación</div>
+        <div style="height:10px"></div>
+        <div class="meta">Coloca tu ciudad/barrio y horarios.</div>
+        <div style="height:12px"></div>
+        <div class="meta">Recomendación: agrega imágenes reales de tus productos.</div>
+      </div>
+      <div>
+        <div class="pill" style="display:inline-block">💬 WhatsApp</div>
+        <div style="height:10px"></div>
+<div class="meta">Número (editable en el script): <b>+51 933 422 641</b></div>
+        <div style="height:12px"></div>
+        <a class="btn primary" id="waGeneral" href="#" target="_blank" rel="noopener">🛒 Pedir por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © <span id="year"></span> Tienda Ropa y Zapatillas
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script>
+  const $ = (s) => document.querySelector(s);
+  $('#year').textContent = new Date().getFullYear();
+
+const waNumber = '51933422641'; // <-- CAMBIA AQUÍ tu número SIN +
+  $('#waGeneral').href = `https://wa.me/${waNumber}?text=${encodeURIComponent('Hola, quiero hacer un pedido en la Tienda Ropa y Zapatillas')}`;
+
+  // Catálogo (edita/crea tus productos aquí)
+  const products = [
+    { id: 1, cat: 'Zapatillas', name: 'Zapatillas Urban Runner', price: 149, tag: 'Nuevo', info: 'Talla: 39–44' },
+    { id: 2, cat: 'Zapatillas', name: 'Zapatillas Deportivas Flex', price: 129, tag: 'Oferta', info: 'Talla: 38–44' },
+    { id: 3, cat: 'Zapatillas', name: 'Zapatillas Clásicas Retro', price: 119, tag: 'Top', info: 'Talla: 36–43' },
+    { id: 4, cat: 'Ropa', name: 'Polo Básico Premium', price: 39, tag: 'Colores', info: 'S–XL' },
+    { id: 5, cat: 'Ropa', name: 'Jeans Slim Fit', price: 89, tag: 'Stock', info: '30–38' },
+    { id: 6, cat: 'Ropa', name: 'Canguro Hoodie Suave', price: 99, tag: 'Invierno', info: 'S–XL' },
+    { id: 7, cat: 'Accesorios', name: 'Gorra Lifestyle', price: 29, tag: 'Ajustable', info: 'Unisex' },
+    { id: 8, cat: 'Accesorios', name: 'Cinturón Casual', price: 35, tag: 'Calidad', info: 'Negro/Marrón' },
+    { id: 9, cat: 'Ropa', name: 'Camiseta Deportiva Dry-Fit', price: 45, tag: 'Transpirable', info: 'S–XXL' },
+  ];
+
+  const state = { q: '', cat: '', ord: 'relevancia' };
+
+  function fmtPrice(n){
+    return 'S/ ' + n.toFixed(0);
+  }
+
+  function toast(msg){
+    const t = $('#toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    clearTimeout(window.__tz);
+    window.__tz = setTimeout(()=> t.style.display='none', 3200);
+  }
+
+  function getFiltered(){
+    const q = state.q.toLowerCase().trim();
+    let arr = products.slice();
+
+    if(state.cat){
+      arr = arr.filter(p => p.cat === state.cat);
+    }
+
+    if(q){
+      arr = arr.filter(p => (p.name + ' ' + p.info + ' ' + p.tag).toLowerCase().includes(q));
+    }
+
+    if(state.ord === 'precio_asc'){
+      arr.sort((a,b)=> a.price - b.price);
+    } else if(state.ord === 'precio_desc'){
+      arr.sort((a,b)=> b.price - a.price);
+    }
+
+    return arr;
+  }
+
+  function render(){
+    const grid = $('#grid');
+    const arr = getFiltered();
+    $('#count').textContent = arr.length + ' productos';
+    grid.innerHTML = '';
+
+    if(arr.length === 0){
+      grid.innerHTML = '<div class="card" style="grid-column: 1 / -1; text-align:center">No hay productos con ese filtro.</div>';
+      return;
+    }
+
+    for(const p of arr){
+      const el = document.createElement('div');
+      el.className = 'product';
+      el.innerHTML = `
+        <div class="thumb">
+          <div class="tag">${p.tag}</div>
+        </div>
+        <h3>${p.name}</h3>
+        <div class="price">${fmtPrice(p.price)}</div>
+        <div class="meta">${p.cat} • ${p.info}</div>
+        <div class="row-actions">
+          <button class="btn primary" type="button" data-buy="${p.id}">🛍️ Comprar</button>
+          <button class="btn" type="button" data-detail="${p.id}">⭐ Detalles</button>
+        </div>
+      `;
+      grid.appendChild(el);
+    }
+  }
+
+  function openWhatsAppForProduct(p){
+    const msg = `Hola, quiero comprar:\n- Producto: ${p.name}\n- Categoría: ${p.cat}\n- Precio: ${fmtPrice(p.price)}\n\nTallas disponibles: ${p.info}\n\n¿Me confirmas stock y envío?`;
+    const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+    toast('Abriendo WhatsApp con tu pedido...');
+  }
+
+  $('#btnBuscar').addEventListener('click', ()=>{
+    state.q = $('#q').value;
+    render();
+  });
+  $('#q').addEventListener('input', ()=>{
+    // búsqueda inmediata ligera
+    state.q = $('#q').value;
+    render();
+  });
+  $('#cat').addEventListener('change', (e)=>{
+    state.cat = e.target.value;
+    render();
+  });
+  $('#ord').addEventListener('change', (e)=>{
+    state.ord = e.target.value;
+    render();
+  });
+
+    // Opción 2 (según tu pedido): al hacer click en "Hola, Inicia sesión" abrimos una sección inline "Iniciar" (sin modal).
+  $('#loginBlock').addEventListener('click', ()=>{
+
+    let modal = document.getElementById('loginModal');
+    if(!modal){
+      modal = document.createElement('div');
+      modal.id = 'loginModal';
+      modal.innerHTML = `
+        <div style="position:fixed; inset:0; background:rgba(0,0,0,.65); display:flex; align-items:center; justify-content:center; z-index:9999; padding:18px;">
+          <div style="width:min(520px, 100%); background:#121a2a; border:1px solid rgba(255,255,255,.12); border-radius:18px; box-shadow:0 18px 40px rgba(0,0,0,.45); padding:18px;">
+            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px;">
+              <div>
+                <div style="font-weight:1000; font-size:18px; color:#e9eefc;">Iniciar</div>
+                <div style="margin-top:6px; color:#aab4d6; font-weight:800; font-size:13px; line-height:1.5;">Ejemplo: formulario de inicio (sin backend).</div>
+              </div>
+              <button type="button" class="btn" id="loginClose" style="background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); padding:10px 12px;">Cerrar</button>
+            </div>
+
+            <div style="height:12px"></div>
+
+            <form id="loginForm" style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+              <div style="grid-column: 1 / -1;">
+                <label style="display:block; font-weight:900; color:#aab4d6; font-size:13px; margin-bottom:8px;">Correo o usuario</label>
+                <input required name="user" placeholder="tuusuario@correo.com" style="width:100%; padding:12px 12px; border-radius:14px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:#e9eefc; outline:none; font-weight:800;" />
+              </div>
+
+              <div style="grid-column: 1 / -1;">
+                <label style="display:block; font-weight:900; color:#aab4d6; font-size:13px; margin-bottom:8px;">Contraseña</label>
+                <input required name="pass" type="password" placeholder="••••••••" style="width:100%; padding:12px 12px; border-radius:14px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:#e9eefc; outline:none; font-weight:800;" />
+              </div>
+
+              <div style="grid-column: 1 / -1; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:4px;">
+                <div style="color:#aab4d6; font-weight:800; font-size:13px;">No guardamos datos.</div>
+                <button class="btn primary" type="submit" style="padding:12px 16px;">Entrar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+
+      modal.querySelector('#loginClose').addEventListener('click', ()=> modal.remove());
+      modal.addEventListener('click', (ev)=>{ if(ev.target === modal) modal.remove(); });
+
+      const form = modal.querySelector('#loginForm');
+      form.addEventListener('submit', (ev)=>{
+        ev.preventDefault();
+        modal.remove();
+        toast('Inicio de sesión (demo) realizado ✅');
+      });
+    } else {
+      modal.style.display = 'flex';
+    }
+  });
+
+  $('#grid').addEventListener('click', (e)=>{
+
+    const buy = e.target.closest('[data-buy]');
+    const det = e.target.closest('[data-detail]');
+    if(buy){
+      const id = Number(buy.getAttribute('data-buy'));
+      const p = products.find(x=>x.id===id);
+      if(p) openWhatsAppForProduct(p);
+    }
+    if(det){
+      const id = Number(det.getAttribute('data-detail'));
+      const p = products.find(x=>x.id===id);
+      if(p) toast(`${p.name} • ${fmtPrice(p.price)} • ${p.info}`);
+    }
+  });
+
+  render();
+</script>
+</body>
+</html>
+
